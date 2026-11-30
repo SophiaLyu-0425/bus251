@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="EVC academic credential verification receipt — live, scoped and accountable.">
+  <title>Verification Receipt · EVC Credential Network</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5.5v5.2c0 5 3.4 9.6 8 11.3 4.6-1.7 8-6.3 8-11.3V5.5L12 2Z"/>
+            <path d="m8.7 12 2.2 2.2 4.4-4.4"/>
+          </svg>
+        </span>
+        <span class="brand-word">EVC<span class="brand-period">.</span></span>
+        <span class="brand-caption">Credential Network</span>
+      </div>
+      <div class="live-indicator"><span class="live-dot"></span>Live</div>
+    </header>
+
+    <main id="app" class="content" aria-live="polite">
+      <div class="boot-state">
+        <span class="boot-spinner"></span>
+        <span>Loading verification receipt…</span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-line">The verifier receives a live, scoped and accountable claim, not an uncontrolled copy of the original document.</p>
+      <p class="footer-sub">Real-time, limited-scope and traceable results — never an uncontrolled copy of the original certificate.</p>
+    </footer>
+  </div>
+
+  <div class="modal" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="modal-eyebrow">VERIFY THIS RECEIPT</p>
+      <h2 id="qrTitle">Scan to View Receipt</h2>
+      <p class="modal-desc">Scan this QR code with your phone camera to open the live verification result.</p>
+      <div class="qr-frame"><div id="qrCode"></div></div>
+      <p class="qr-url" id="qrUrl"></p>
+      <p class="modal-hint">This code points to the unique link for this receipt. Share it with the candidate or your recruiting system.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
